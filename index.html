@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deutsch Schreibtrainer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero card">
+        <div>
+          <h1>Deutsch Schreibtrainer</h1>
+          <p>Tägliche Schreibpraxis für B1–B2 mit Themen, Wortschatz und Korrektur.</p>
+        </div>
+        <div class="hero-badges">
+          <span class="pill" id="today-pill"></span>
+          <span class="pill" id="pool-pill"></span>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="sidebar">
+          <section class="card section-gap">
+            <h2>Einstellungen</h2>
+
+            <label class="label">Niveau</label>
+            <div class="button-row" id="level-buttons">
+              <button class="secondary active" data-level="Alle">Alle</button>
+              <button class="secondary" data-level="B1">B1</button>
+              <button class="secondary" data-level="B2">B2</button>
+            </div>
+
+            <label class="label" for="theme-select">Thema</label>
+            <select id="theme-select"></select>
+
+            <label class="label" for="focus-select">Aufgabentyp</label>
+            <select id="focus-select">
+              <option value="alle">Alle</option>
+            </select>
+
+            <label class="label" for="word-goal">Wortziel</label>
+            <input id="word-goal" type="range" min="200" max="700" step="50" value="300" />
+            <div class="muted" id="word-goal-label">300 Wörter</div>
+
+            <label class="label" for="proof-mode">Korrekturmodus</label>
+            <select id="proof-mode">
+              <option value="openai">KI-Korrektur</option>
+              <option value="languagetool">LanguageTool</option>
+            </select>
+
+            <div class="button-column">
+              <button id="daily-topic-btn">Thema des Tages</button>
+              <button id="new-topic-btn" class="secondary">Neues Thema</button>
+              <button id="mark-done-btn" class="secondary">Heute erledigt</button>
+            </div>
+          </section>
+
+          <section class="card section-gap">
+            <h2>Fortschritt</h2>
+            <div class="stat-boxes">
+              <div class="stat-box">
+                <span class="muted">Streak</span>
+                <strong id="streak-value">0 Tage</strong>
+              </div>
+              <div class="stat-box">
+                <span class="muted">Ziel</span>
+                <strong id="goal-stat">300 Wörter</strong>
+              </div>
+            </div>
+            <div class="progress-track">
+              <div id="progress-bar"></div>
+            </div>
+            <div class="muted" id="progress-label">0 % des Tagesziels</div>
+            <div class="calendar" id="calendar"></div>
+          </section>
+        </aside>
+
+        <section class="main-content">
+          <section class="card section-gap">
+            <div class="topic-header">
+              <div>
+                <div class="muted" id="topic-meta"></div>
+                <h2 id="topic-title"></h2>
+              </div>
+              <span class="pill" id="topic-id-pill"></span>
+            </div>
+
+            <div>
+              <h3>Schreibaufgabe</h3>
+              <p id="topic-prompt"></p>
+            </div>
+
+            <div>
+              <h3>Wortschatz</h3>
+              <div class="vocab-list" id="vocab-list"></div>
+            </div>
+
+            <div class="tip-box">
+              <strong>Tipp:</strong>
+              <span>Schreibe zuerst eine kurze Einleitung, dann 2–3 Hauptpunkte mit Beispielen und am Ende ein Fazit.</span>
+            </div>
+          </section>
+
+          <section class="card section-gap">
+            <div class="topic-header">
+              <h2>Dein Text</h2>
+              <span class="pill" id="word-counter-pill">0 / 300 Wörter</span>
+            </div>
+
+            <textarea id="text-input" placeholder="Schreibe hier deinen deutschen Text..."></textarea>
+
+            <div class="stats-grid">
+              <div class="stat-box">
+                <span class="muted">Wörter</span>
+                <strong id="words-count">0</strong>
+              </div>
+              <div class="stat-box">
+                <span class="muted">Sätze</span>
+                <strong id="sentences-count">0</strong>
+              </div>
+              <div class="stat-box">
+                <span class="muted">Genutzter Wortschatz</span>
+                <strong id="vocab-count">0 / 10</strong>
+              </div>
+            </div>
+
+            <div class="button-row wrap">
+              <button id="proofread-btn">Text korrigieren</button>
+              <button id="apply-btn" class="secondary">Korrekturen übernehmen</button>
+              <button id="clear-btn" class="secondary">Text löschen</button>
+            </div>
+          </section>
+
+          <section class="card section-gap" id="feedback-card">
+            <div class="topic-header">
+              <h2>Korrektur</h2>
+              <span class="pill" id="proof-source-pill">Noch nicht geprüft</span>
+            </div>
+
+            <div id="error-box" class="error-box hidden"></div>
+
+            <div>
+              <h3>Gefundene Probleme</h3>
+              <div id="issues-list" class="issues-list"></div>
+            </div>
+
+            <div>
+              <h3>Markierter Text</h3>
+              <div id="highlighted-text" class="output-box"></div>
+            </div>
+
+            <div>
+              <h3>Korrigierte Version</h3>
+              <div id="corrected-text" class="output-box corrected"></div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
